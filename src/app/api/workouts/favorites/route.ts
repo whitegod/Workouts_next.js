@@ -82,8 +82,18 @@ export async function POST(req: NextRequest) {
     workout.moveframes.forEach(mf => {
       sportsSet.add(mf.sport);
       mf.movelaps.forEach(ml => {
-        totalDistance += parseInt(ml.distance) || 0;
-        totalDuration += parseFloat(ml.time) || 0;
+        // Handle distance: could be number, string, or null
+        if (ml.distance !== null) {
+          totalDistance += typeof ml.distance === 'string' 
+            ? parseInt(ml.distance) || 0 
+            : ml.distance;
+        }
+        // Handle time: could be number, string, or null
+        if (ml.time !== null) {
+          totalDuration += typeof ml.time === 'string' 
+            ? parseFloat(ml.time) || 0 
+            : ml.time;
+        }
       });
     });
     

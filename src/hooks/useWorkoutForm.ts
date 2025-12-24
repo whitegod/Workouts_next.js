@@ -26,7 +26,7 @@ export interface WorkoutFormValidation {
 
 interface UseWorkoutFormProps {
   isOpen: boolean;
-  mode: 'add' | 'edit';
+  mode: 'add' | 'edit' | 'view';
   existingWorkout?: any;
   existingWorkouts: any[];
   day: any;
@@ -127,7 +127,7 @@ export function useWorkoutForm({
     });
     
     // If editing, also check the current workout's moveframes
-    if (mode === 'edit' && existingWorkout && existingWorkout.moveframes) {
+    if ((mode === 'edit' || mode === 'view') && existingWorkout && existingWorkout.moveframes) {
       existingWorkout.moveframes.forEach((mf: any) => {
         if (mf.sport) {
           sports.add(mf.sport);
@@ -386,7 +386,7 @@ export function useWorkoutForm({
    */
   useEffect(() => {
     if (isOpen) {
-      if (mode === 'edit' && existingWorkout) {
+      if ((mode === 'edit' || mode === 'view') && existingWorkout) {
         // Load existing workout data
         setFormData({
           name: existingWorkout.name || '',

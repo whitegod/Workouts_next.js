@@ -119,7 +119,7 @@ export default function WorkoutTreeView({
               key={week.id} 
               className="rounded-lg overflow-hidden shadow-lg"
               style={{ 
-                border: getBorderStyle('week') || borderStyle || '2px solid #d1d5db',
+                border: borderStyle || '2px solid #d1d5db',
                 backgroundColor: colors.pageBackground || '#ffffff'
               }}
             >
@@ -130,7 +130,7 @@ export default function WorkoutTreeView({
                 style={{
                   backgroundColor: colors.weekHeader,
                   color: colors.weekHeaderText,
-                  borderBottom: getBorderStyle('week') || '3px solid rgba(0,0,0,0.15)',
+                  borderBottom: '3px solid rgba(0,0,0,0.15)',
                   fontWeight: '700'
                 }}
               >
@@ -306,8 +306,8 @@ export default function WorkoutTreeView({
                                               className="w-full flex items-center justify-between px-4 py-1.5 border-t hover:bg-opacity-90 transition-all"
                                               style={{
                                                 paddingLeft: '5rem', // Double indent
-                                                backgroundColor: colors.moveframeHeader || colors.workoutAlternateRow || '#f3f4f6',
-                                                color: colors.moveframeHeaderText || colors.workoutAlternateRowText || '#374151',
+                                                backgroundColor: colors.moveframeHeader || '#f3f4f6',
+                                                color: colors.moveframeHeaderText || '#374151',
                                                 borderTop: getBorderStyle('moveframe') || '1px solid rgba(0,0,0,0.08)',
                                                 fontWeight: '500'
                                               }}
@@ -345,12 +345,8 @@ export default function WorkoutTreeView({
                                                       className="flex items-center gap-3 px-4 py-1.5 border-t text-xs hover:bg-opacity-80 transition-all cursor-default"
                                                       style={{
                                                         paddingLeft: '7rem', // Triple indent
-                                                        backgroundColor: isEvenLap 
-                                                          ? (colors.movelapAlternateRow || colors.workoutAlternateRow || '#f9fafb')
-                                                          : (colors.movelapRow || '#ffffff'),
-                                                        color: isEvenLap
-                                                          ? (colors.movelapAlternateRowText || colors.workoutAlternateRowText || '#374151')
-                                                          : (colors.movelapRowText || colors.workoutRowText || '#1f2937'),
+                                                        backgroundColor: isEvenLap ? '#f9fafb' : '#ffffff',
+                                                        color: isEvenLap ? '#374151' : '#1f2937',
                                                         borderTop: '0.5px solid rgba(0,0,0,0.05)'
                                                       }}
                                                     >

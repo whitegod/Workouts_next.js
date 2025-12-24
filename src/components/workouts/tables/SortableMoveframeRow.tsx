@@ -95,7 +95,7 @@ export default function SortableMoveframeRow({
   };
   
   // Get icon type preference
-  const { iconType } = useSportIconType();
+  const iconType = useSportIconType();
   const useImageIcons = isImageIcon(iconType);
   
   const movelapsCount = moveframe.movelaps?.length || 0;

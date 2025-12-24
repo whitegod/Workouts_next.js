@@ -242,10 +242,12 @@ export default function AthleteDashboard() {
 
   return (
     <div className="bg-gray-50 flex flex-col" style={{ minHeight: '100vh' }}>
-      <ModernNavbar />
+      <div className="print:hidden">
+        <ModernNavbar />
+      </div>
       
       {/* Display Options Toolbar */}
-      <div className={`bg-white border-b px-4 py-1 transition-all duration-300 ${showToolbar ? '' : 'overflow-hidden'}`}>
+      <div className={`bg-white border-b px-4 py-1 transition-all duration-300 print:hidden ${showToolbar ? '' : 'overflow-hidden'}`}>
         <div className={`flex items-center justify-between flex-wrap gap-2 transition-all duration-300 ${showToolbar ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}>
           <div className="flex items-center gap-4 flex-wrap">
             <label className="flex items-center gap-2 text-sm cursor-pointer">
@@ -300,7 +302,7 @@ export default function AthleteDashboard() {
             <div className="relative overflow-hidden shadow-lg" style={{ height: '300px' }}>
               <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-gray-800">
                 <img 
-                  src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200&h=300&fit=crop" 
+                  src="/images/banner.jpg" 
                   alt="Athlete Background"
                   className="w-full h-full object-cover opacity-60"
                 />
@@ -357,8 +359,18 @@ export default function AthleteDashboard() {
         {/* Personal Banner - Horizontal Navigation Bar */}
         {showPersonalBanner && (
           <div className="flex-shrink-0">
-            <div className="bg-gray-800 overflow-hidden shadow-lg" style={{ height: '52px' }}>
-              <div className="flex items-center justify-between px-4 text-sm h-full">
+            <div className="bg-gray-800 overflow-hidden shadow-lg relative" style={{ height: '52px' }}>
+              {/* Background image with subtle overlay */}
+              <div 
+                className="absolute inset-0 bg-cover bg-center opacity-20"
+                style={{
+                  backgroundImage: 'url(/images/banner.jpg)',
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center'
+                }}
+              ></div>
+              
+              <div className="flex items-center justify-between px-4 text-sm h-full relative z-10">
                 {/* Left side - Navigation items */}
                 <div className="flex items-center gap-4 overflow-x-auto">
                   <button className="text-gray-300 hover:text-white transition-colors flex items-center gap-2 whitespace-nowrap">
@@ -405,8 +417,9 @@ export default function AthleteDashboard() {
         )}
 
         <div className="flex-1 flex gap-0">
+          {/* Left Sidebar - Always Visible */}
           {showLeftSidebar && (
-            <div className="w-80 flex-shrink-0 sticky top-0 self-start">
+            <div className="w-80 flex-shrink-0 sticky top-0 self-start print:hidden">
               <DarkSidebar
                 userType={user?.userType || ''}
                 entities={myClubs}
@@ -423,7 +436,8 @@ export default function AthleteDashboard() {
             </div>
           )}
 
-          <div className="flex-1 min-w-0 flex flex-col px-4">
+          {/* Main Content Area */}
+          <div className={`flex-1 min-w-0 flex flex-col ${activeTab === 'my-page' && activeSection === 'personal-settings' ? '' : 'px-4'}`}>
             {activeTab === 'my-page' && (
               <div className="flex-1">
                 {activeSection === 'overview' && <AthleteOverview t={t} />}
@@ -444,8 +458,9 @@ export default function AthleteDashboard() {
             )}
           </div>
 
-          {showRightSidebar && (
-            <div className="w-80 flex-shrink-0">
+          {/* Right Sidebar - Hidden when Personal Settings is active */}
+          {!(activeTab === 'my-page' && activeSection === 'personal-settings') && showRightSidebar && (
+            <div className="w-80 flex-shrink-0 print:hidden">
               <div className="bg-white rounded-lg shadow-sm border p-4 h-full flex flex-col overflow-y-auto">
                 <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('sidebar_quick_actions')}</h3>
                 <div className="space-y-2">
@@ -693,7 +708,9 @@ export default function AthleteDashboard() {
         </div>
       </div>
 
-      <SimpleFooter />
+      <div className="print:hidden">
+        <SimpleFooter />
+      </div>
     </div>
   );
 }
@@ -781,43 +798,53 @@ function AthleteOverview({ t }: { t: (key: string) => string }) {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border p-6 flex-1 flex flex-col">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('dashboard_activity_overview')}</h2>
-      <div className="grid grid-cols-3 gap-6 mb-8">
-        <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-xl text-white shadow-lg">
+    <div className="bg-white rounded-lg shadow-sm border p-6 flex-1 flex flex-col print-content activity-overview">
+      {/* Print Header - Only visible when printing */}
+      <div className="hidden print:block mb-6 pb-4 border-b-2 border-gray-300">
+        <h1 className="text-2xl font-bold text-gray-900 mb-1">{t('dashboard_activity_overview')}</h1>
+        <p className="text-sm text-gray-600">Generated on {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+      </div>
+
+      {/* Screen Header */}
+      <div className="flex items-center justify-between mb-6 print:hidden">
+        <h2 className="text-2xl font-bold text-gray-900">{t('dashboard_activity_overview')}</h2>
+      </div>
+
+      <div className="grid grid-cols-3 gap-6 mb-8 page-break-avoid">
+        <div className="stat-card bg-gradient-to-br from-blue-500 to-blue-600 p-6 rounded-xl text-white shadow-lg">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-medium opacity-90">{t('dashboard_this_week')}</h3>
-            <Calendar className="w-5 h-5 opacity-90" />
+            <Calendar className="w-5 h-5 opacity-90 print:hidden" />
           </div>
           <p className="text-3xl font-bold mt-3">{stats.thisWeekWorkouts} {t('dashboard_workouts_count')}</p>
         </div>
-        <div className="bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-xl text-white shadow-lg">
+        <div className="stat-card bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-xl text-white shadow-lg">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-medium opacity-90">Total Workouts</h3>
-            <Target className="w-5 h-5 opacity-90" />
+            <Target className="w-5 h-5 opacity-90 print:hidden" />
           </div>
           <p className="text-3xl font-bold mt-3">{stats.thisMonthWorkouts}</p>
         </div>
-        <div className="bg-gradient-to-br from-purple-500 to-purple-600 p-6 rounded-xl text-white shadow-lg">
+        <div className="stat-card bg-gradient-to-br from-purple-500 to-purple-600 p-6 rounded-xl text-white shadow-lg">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-medium opacity-90">Total Moveframes</h3>
-            <Award className="w-5 h-5 opacity-90" />
+            <Award className="w-5 h-5 opacity-90 print:hidden" />
           </div>
           <p className="text-3xl font-bold mt-3">{stats.totalMoveframes}</p>
         </div>
       </div>
-      <div className="flex-1">
+      <div className="flex-1 page-break-avoid">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('dashboard_recent_activity_feed')}</h3>
         {recentWorkouts.length === 0 ? (
           <div className="text-center py-12 text-gray-500">
-            <Calendar className="w-16 h-16 mx-auto mb-4 opacity-50" />
+            <Calendar className="w-16 h-16 mx-auto mb-4 opacity-50 print:hidden" />
             <p className="text-lg">No workouts planned yet</p>
-            <p className="text-sm mt-2">Click "My Workouts" to start planning</p>
+            <p className="text-sm mt-2 print:hidden">Click "My Workouts" to start planning</p>
           </div>
         ) : (
           <div className="space-y-4">
             {recentWorkouts.map((workout) => (
-              <div key={workout.id} className="p-4 border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all duration-200">
+              <div key={workout.id} className="p-4 border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all duration-200 page-break-avoid">
                 <div className="flex items-center justify-between">
                   <div>
                     <h4 className="font-semibold text-gray-900">{workout.name || 'Workout Session'}</h4>
@@ -825,7 +852,7 @@ function AthleteOverview({ t }: { t: (key: string) => string }) {
                       {new Date(workout.date).toLocaleDateString()} • {workout.moveframeCount} moveframes
                     </p>
                   </div>
-                  <Activity className="w-6 h-6 text-blue-500" />
+                  <Activity className="w-6 h-6 text-blue-500 print:hidden" />
                 </div>
               </div>
             ))}
@@ -998,32 +1025,32 @@ function PersonalSettingsContent({ t, user }: { t: (key: string) => string; user
   return (
     <div className="bg-white rounded-lg shadow-sm border flex-1 flex flex-col overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-cyan-500 to-purple-500 text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
+      <div className="bg-gray-800 text-white px-6 py-4 flex items-center justify-between flex-shrink-0">
         <div>
           <h2 className="text-xl font-bold flex items-center gap-2">
             <Settings size={24} />
             <span>Personal Settings</span>
           </h2>
-          <p className="text-sm text-white/90 mt-1">
+          <p className="text-sm text-gray-300 mt-1">
             Language: <span className="font-semibold">{userLanguage.toUpperCase()}</span> - Configure your personal preferences
           </p>
         </div>
       </div>
 
       {/* Info Banner */}
-      <div className="bg-blue-50 border-b border-blue-200 px-6 py-3 flex items-center justify-between flex-shrink-0">
+      <div className="bg-gray-50 border-b border-gray-200 px-6 py-3 flex items-center justify-between flex-shrink-0">
         <div className="flex-1">
-          <p className="text-sm text-blue-800">
+          <p className="text-sm text-gray-800">
             <strong>Your Personal Settings</strong> - Configure your own preferences
           </p>
-          <p className="text-xs text-blue-600 mt-1">
+          <p className="text-xs text-gray-600 mt-1">
             Optional: Load {userLanguage.toUpperCase()} defaults created by admins as a starting template
           </p>
         </div>
         <button
           onClick={loadDefaultSettings}
           disabled={loading}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+          className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
         >
           <Download size={16} />
           <span>{loading ? 'Loading...' : 'Load Admin Defaults'}</span>
@@ -1043,7 +1070,7 @@ function PersonalSettingsContent({ t, user }: { t: (key: string) => string; user
                   onClick={() => setActiveSettingsTab(section.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg text-left transition-all ${
                     activeSettingsTab === section.id
-                      ? 'bg-gradient-to-r from-cyan-500 to-purple-500 text-white shadow-md'
+                      ? 'bg-blue-600 text-white shadow-md'
                       : 'text-gray-700 hover:bg-gray-100'
                   }`}
                 >
@@ -1070,7 +1097,7 @@ function PersonalSettingsContent({ t, user }: { t: (key: string) => string; user
         <button
           onClick={savePersonalSettings}
           disabled={loading}
-          className="px-6 py-2 text-sm font-medium text-white bg-gradient-to-r from-cyan-500 to-purple-500 rounded-lg hover:from-cyan-600 hover:to-purple-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
+          className="px-6 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
         >
           {loading ? 'Saving...' : 'Save My Personal Settings'}
         </button>

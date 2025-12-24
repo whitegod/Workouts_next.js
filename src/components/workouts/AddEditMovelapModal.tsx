@@ -374,7 +374,7 @@ export default function AddEditMovelapModal({
                         className="w-full px-3 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-blue-500"
                       >
                         <option value="">Select...</option>
-                        {config.muscularSectors.map((m: string) => (
+                        {(config as any).muscularSectors?.map((m: string) => (
                           <option key={m} value={m}>
                             {m}
                           </option>

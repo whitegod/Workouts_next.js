@@ -25,6 +25,7 @@ export async function POST(request: NextRequest) {
       style,
       pace,
       time,
+      rowPerMin,
       pause,
       alarm,
       sound,
